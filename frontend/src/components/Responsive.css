@@ -1,0 +1,43 @@
+/* Responsive overrides for LoginPage */
+
+/* Large tablets / small laptops */
+
+@media (max-width: 1200px) {
+  .login-container { max-width: 340px; }
+  .glass-card { padding: 26px 20px; }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  .login-container { max-width: 330px; }
+  .login-title { font-size: 21px; }
+  .login-subtitle { font-size: 13.5px; }
+}
+
+/* Landscape phones / small tablets */
+@media (max-width: 768px) {
+  .login-page.sky-bg { padding: 8px; }
+  .login-container { max-width: 320px; padding: 0.5rem; }
+  .glass-card { border-radius: 16px; padding: 24px 18px; min-height: auto; }
+  .card-top-icon { top: -16px; width: 46px; height: 46px; font-size: 18px; }
+  .form-input.pill { padding: 10px 12px 10px 34px; font-size: 13px; }
+  .primary-cta { padding: 10px 12px; font-size: 13px; }
+  .social-btn { height: 32px; }
+}
+
+/* Portrait phones */
+@media (max-width: 576px) {
+  .login-container { max-width: 300px; }
+  .login-title { font-size: 20px; }
+  .login-subtitle { font-size: 13px; }
+  .divider { margin: 12px 4px; }
+}
+
+/* Very small devices */
+@media (max-width: 380px) {
+  .login-container { max-width: 280px; }
+  .glass-card { padding: 20px 14px; }
+  .form-input.pill { padding-left: 32px; }
+  .input-with-icon > i { left: 10px; }
+  .social-row { gap: 8px; }
+}

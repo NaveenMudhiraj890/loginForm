@@ -1,0 +1,14 @@
+CREATE DATABASE IF NOT EXISTS cmr_crm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE cmr_crm;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('Admin','Member','Student') NOT NULL DEFAULT 'Member',
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
