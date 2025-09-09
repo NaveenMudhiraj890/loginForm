@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './LoginPage.css'
 import './LoginPage.responsive.css'
 import { initBlackBgAnimation, destroyBlackBgAnimation } from '../utils/blackBgAnimation'
@@ -9,6 +10,7 @@ const LoginPage = () => {
   const [isLoading, setIsLoading] = useState(false)
   const [loginError, setLoginError] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+  const navigate = useNavigate()
   const emailRef = useRef(null)
   const passwordRef = useRef(null)
 
@@ -39,12 +41,25 @@ const LoginPage = () => {
     e.preventDefault()
     if (!validateForm()) return
     setIsLoading(true)
+    setLoginError('')
     try {
-      await new Promise(r => setTimeout(r, 1200))
-      alert('Signed in successfully')
+      const email = formData.email.trim()
+      const password = formData.password
+      const res = await fetch('http://localhost:5000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        throw new Error(data?.message || 'Invalid credentials')
+      }
+      localStorage.setItem('auth_token', data.token)
+      localStorage.setItem('auth_user', JSON.stringify(data.user))
       setFormData({ email: '', password: '' })
-    } catch {
-      setLoginError('Unable to sign in. Try again.')
+      navigate('/dashboard', { replace: true })
+    } catch (err) {
+      setLoginError(err.message || 'Unable to sign in. Try again.')
     } finally {
       setIsLoading(false)
     }
@@ -322,9 +337,7 @@ const LoginPage = () => {
 
             <div className="login-header">
               <h1 className="login-title">Sign in with email</h1>
-              <p className="login-subtitle">
-                <h1>CMR</h1>
-              </p>
+              <p className="login-subtitle">CMR</p>
             </div>
 
             {loginError && (
